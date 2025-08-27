@@ -1,0 +1,28 @@
+---
+kind: DataConnectorScalarRepresentation
+version: v1
+definition:
+  dataConnectorName: api
+  dataConnectorScalarType: String
+  representation: String
+  graphql:
+    comparisonExpressionTypeName: string_comparison_exp_4
+
+---
+kind: ScalarType
+version: v1
+definition:
+  name: json
+  graphql:
+    typeName: json
+
+---
+kind: DataConnectorScalarRepresentation
+version: v1
+definition:
+  dataConnectorName: api
+  dataConnectorScalarType: Json
+  representation: json
+  graphql:
+    comparisonExpressionTypeName: json_comparison_exp
+

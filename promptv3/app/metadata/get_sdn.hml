@@ -1,0 +1,42 @@
+---
+kind: Command
+version: v1
+definition:
+  name: get_sdn
+  outputType: json!
+  arguments:
+    - name: name
+      type: String!
+  source:
+    dataConnectorName: api
+    dataConnectorCommand:
+      function: get_sdn
+  graphql:
+    rootFieldName: get_sdn
+    rootFieldKind: Query
+  description: |-
+    get_sdn is a stateless name-screening command that queries the PFAC OFAC SDN API (/getsdn) to retrieve potential sanctions matches for a person or organization. It accepts a single argument, name (String), performs a case-insensitive lookup (the upstream service may apply fuzzy/partial matching), and returns the raw JSON payload from the API.
+    Intended use
+    Use for sanctions screening and enrichment in AML investigations.
+    Call with the customer’s full legal name (preferably normalized, e.g., trimmed, single-spaced).
+    Reduce false positives by cross-checking additional attributes (DOB, nationality/country, address); treat name-only matches as weak signals.
+    Typical fields in results include entity_name, address, program, list_type, and may include IDs/aliases depending on the source. Because the payload is pass-through JSON, keys can vary; handle missing fields defensively.
+    Behavior and guarantees
+    Idempotent and read-only; repeated calls with the same name return the same result barring source data changes.
+    Returns an empty array/object when no matches are found; does not raise on “no hit.”
+    HTTP/network errors from the upstream API are surfaced; clients should handle 4xx/5xx gracefully.
+    Not an authoritative match—use it to generate candidates and corroborate with bank data.
+    Best practices in this graph
+    For customers, pass customers.name into get_sdn and correlate hits with customers.dob and customers.nationality to prioritize likely matches.
+    Prefer exact or near-exact matches on both name and at least one additional attribute (e.g., DOB or country) before flagging.
+    Log the raw response (or key fields) in investigation notes to support auditability.
+
+---
+kind: CommandPermissions
+version: v1
+definition:
+  commandName: get_sdn
+  permissions:
+    - role: admin
+      allowExecution: true
+

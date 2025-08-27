@@ -1,0 +1,78 @@
+kind: DataConnectorLink
+version: v1
+definition:
+  name: api
+  url:
+    readWriteUrls:
+      read:
+        valueFromEnv: APP_API_READ_URL
+      write:
+        valueFromEnv: APP_API_WRITE_URL
+  headers:
+    Authorization:
+      valueFromEnv: APP_API_AUTHORIZATION_HEADER
+  schema:
+    version: v0.1
+    schema:
+      collections: []
+      functions:
+        - arguments:
+            name:
+              description: null
+              type:
+                name: String
+                type: named
+          description: |-
+            Calls PFAC OFAC API /getsdn to retrieve SDN results for a given name.
+                Returns the raw JSON so you can select fields in GraphQL.
+          name: get_sdn
+          result_type:
+            name: Json
+            type: named
+      object_types: {}
+      procedures: []
+      scalar_types:
+        Boolean:
+          aggregate_functions: {}
+          comparison_operators: {}
+          representation:
+            type: boolean
+        Float:
+          aggregate_functions: {}
+          comparison_operators: {}
+          representation:
+            type: float64
+        HeaderMap:
+          aggregate_functions: {}
+          comparison_operators: {}
+          representation:
+            type: json
+        Int:
+          aggregate_functions: {}
+          comparison_operators: {}
+          representation:
+            type: integer
+        Json:
+          aggregate_functions: {}
+          comparison_operators: {}
+          representation:
+            type: json
+        String:
+          aggregate_functions: {}
+          comparison_operators: {}
+          representation:
+            type: string
+    capabilities:
+      capabilities:
+        mutation:
+          explain: null
+          transactional: {}
+        query:
+          aggregates: {}
+          exists: {}
+          explain: {}
+          nested_fields: {}
+          variables: {}
+        relationships: {}
+      version: 0.1.6
+
