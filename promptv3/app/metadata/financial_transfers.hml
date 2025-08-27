@@ -3,7 +3,8 @@ kind: ObjectType
 version: v1
 definition:
   name: financial_transfers
-  description: Atomic movement of funds used for AML detection (velocity, layering, structuring).
+  description: Atomic movement of funds between accounts; primary fact table for AML
+    detection (velocity, layering, structuring, corridor analysis).
   fields:
     - name: amount
       type: bigdecimal
@@ -31,13 +32,13 @@ definition:
       description: Destination account number.
     - name: receiver_bank_location
       type: string
-      description: Receiving bank location, often country/branch.
+      description: Receiving bank location (country/branch) for corridor analysis.
     - name: sender_account
       type: int_32
       description: Originating account number.
     - name: sender_bank_location
       type: string
-      description: Originating bank location, often country/branch.
+      description: Originating bank location (country/branch) for corridor analysis.
     - name: time
       type: string
       description: Transfer time or reference; use with date for sequencing.

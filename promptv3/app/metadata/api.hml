@@ -24,12 +24,54 @@ definition:
                 type: named
           description: |-
             Calls PFAC OFAC API /getsdn to retrieve SDN results for a given name.
-                Returns the raw JSON so you can select fields in GraphQL.
+            Returns a typed record so fields are selectable from GraphQL.
           name: get_sdn
           result_type:
-            name: Json
-            type: named
-      object_types: {}
+            element_type:
+              name: sdn_result
+              type: named
+            type: array
+      object_types:
+        sdn_result:
+          fields:
+            id:
+              type:
+                name: String
+                type: named
+            name:
+              type:
+                name: String
+                type: named
+            schema:
+              type:
+                type: nullable
+                underlying_type:
+                  name: String
+                  type: named
+            dataset:
+              type:
+                type: nullable
+                underlying_type:
+                  name: String
+                  type: named
+            first_seen:
+              type:
+                type: nullable
+                underlying_type:
+                  name: String
+                  type: named
+            last_seen:
+              type:
+                type: nullable
+                underlying_type:
+                  name: String
+                  type: named
+            last_change:
+              type:
+                type: nullable
+                underlying_type:
+                  name: String
+                  type: named
       procedures: []
       scalar_types:
         Boolean:
@@ -75,4 +117,5 @@ definition:
           variables: {}
         relationships: {}
       version: 0.1.6
+
 

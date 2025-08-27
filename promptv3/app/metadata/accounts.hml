@@ -64,21 +64,30 @@ kind: ObjectType
 version: v1
 definition:
   name: accounts
+  description: Mongo-backed account profile and risk attributes used to enrich customers
+    and validate transfers (non-transactional reference data).
   fields:
     - name: id
       type: string!
+      description: MongoDB ObjectId for the account document.
     - name: account_id
       type: Int
+      description: Numeric account identifier matching customers.account and transfer accounts.
     - name: contact_information
       type: accounts_contact_information
+      description: Nested contact details (address, email, phone).
     - name: entity_type
       type: String
+      description: Person or organization classification for the account holder.
     - name: name
       type: String
+      description: Account display name or legal name when available.
     - name: risk
       type: String
+      description: Qualitative risk tag (e.g., low/medium/high or policy-specific labels).
     - name: transaction_limits
       type: accounts_transaction_limits
+      description: Operational Safe limits; can be used for policy checks.
   graphql:
     typeName: accounts
     inputTypeName: accounts_input

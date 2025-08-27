@@ -26,3 +26,47 @@ definition:
   graphql:
     comparisonExpressionTypeName: json_comparison_exp
 
+---
+kind: ObjectType
+version: v1
+definition:
+  name: sdn_result
+  fields:
+    - name: id
+      type: String!
+    - name: name
+      type: String!
+    - name: schema
+      type: String
+    - name: dataset
+      type: String
+    - name: first_seen
+      type: String
+    - name: last_seen
+      type: String
+    - name: last_change
+      type: String
+  graphql:
+    typeName: sdn_result
+    inputTypeName: sdn_result_input
+  dataConnectorTypeMapping:
+    - dataConnectorName: api
+      dataConnectorObjectType: sdn_result
+
+---
+kind: TypePermissions
+version: v1
+definition:
+  typeName: sdn_result
+  permissions:
+    - role: admin
+      output:
+        allowedFields:
+          - id
+          - name
+          - schema
+          - dataset
+          - first_seen
+          - last_seen
+          - last_change
+

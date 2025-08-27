@@ -70,29 +70,42 @@ kind: ObjectType
 version: v1
 definition:
   name: aml_cases
+  description: Derived AML investigation cases constructed from transfer activity and
+    heuristics (structuring, darknet, cross-border); used to triage suspicious rings.
   fields:
     - name: id
       type: string!
+      description: MongoDB ObjectId for the case document.
     - name: aml_flags
       type: aml_cases_aml_flags
+      description: Boolean flags summarizing detected typologies for this case.
     - name: amount
       type: float_64
+      description: Case-associated transaction amount when applicable.
     - name: beneficiary_address
       type: String
+      description: Free-text address of the beneficiary in the associated transfer.
     - name: beneficiary_id
       type: Int
+      description: Account id of the beneficiary; joins to customers.account.
     - name: beneficiary_name
       type: String
+      description: Beneficiary name when present.
     - name: originator_address
       type: String
+      description: Free-text address of the originator in the associated transfer.
     - name: originator_id
       type: Int
+      description: Account id of the originator; joins to customers.account.
     - name: originator_name
       type: String
+      description: Originator name when present.
     - name: transaction_date
       type: String
+      description: Source transaction date string as stored in Mongo.
     - name: transaction_id
       type: Int
+      description: Transfer identifier; joins to financial_transfers.transaction_id.
   graphql:
     typeName: aml_cases
     inputTypeName: aml_cases_input

@@ -3,19 +3,27 @@ kind: ObjectType
 version: v1
 definition:
   name: sars
+  description: Suspicious Activity Reports filed by the bank; links customers to specific
+    financial transfers with a reason and status for regulatory reporting.
   fields:
     - name: customer_id
       type: int_32
+      description: Customer surrogate key referenced by this SAR.
     - name: filed_date
       type: timestamp
+      description: Timestamp the SAR was filed with regulators.
     - name: reason
       type: string
+      description: Narrative or short code describing why the activity is suspicious.
     - name: sar_id
       type: int_32!
+      description: Primary key for the SAR record.
     - name: status
       type: string
+      description: Current SAR lifecycle status (e.g., open, under_review, filed, closed).
     - name: transaction_id
       type: int_32
+      description: Transaction identifier associated with the SAR if applicable.
   graphql:
     typeName: sars
     inputTypeName: sars_input

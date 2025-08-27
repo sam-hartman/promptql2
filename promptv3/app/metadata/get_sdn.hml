@@ -3,7 +3,7 @@ kind: Command
 version: v1
 definition:
   name: get_sdn
-  outputType: json!
+  outputType: "[sdn_result!]!"
   arguments:
     - name: name
       type: String!
